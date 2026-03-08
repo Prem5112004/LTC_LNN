@@ -26,6 +26,7 @@ class Evaluator:
         self.mse_metric = MeanSquaredError().to(self.device)
         self.mae_metric = MeanAbsoluteError().to(self.device)
         self.r2_metric = R2Score().to(self.device)
+        self.scaler = None  # Will be set during data preparation
 
     def evaluate(self, test_loader):
         print(f"📊 Running GPU-accelerated evaluation (Horizon: {self.horizon})...")
@@ -70,7 +71,7 @@ class Evaluator:
         )
 
         print(f"💵 Average Price Deviation: ${price_metrics['avg_usd_error']:.2f}")
-        metrics["Avg_USD_Error"] = price_metrics['avg_usd_error']
+        # metrics["Avg_USD_Error"] = price_metrics['avg_usd_error']
 
         smape_val = self._calculate_torch_smape(preds_tensor, actuals_tensor).item()
 

@@ -5,7 +5,7 @@ import torch
 import math
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.preprocessing import MinMaxScaler
-from Utils import apply_boruta
+from Utils.helpers import apply_boruta
 
 class TimeSeriesDataModule:
     def __init__(self, config):
@@ -71,6 +71,8 @@ class TimeSeriesDataModule:
             
         # 3. Scaling & Windowing
         full_df = pd.concat([features, target], axis=1)
+        # Convert all column names to strings to resolve the TypeMismatch
+        full_df.columns = full_df.columns.astype(str)
         scaled_data = self.scaler.fit_transform(full_df)
         
         X, y = [], []
